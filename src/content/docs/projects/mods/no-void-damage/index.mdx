@@ -1,0 +1,36 @@
+---
+title: No Void Damage
+description: A server-side Fabric mod for Minecraft 26.3 that lets server operators prevent players from taking void damage.
+---
+
+import { Aside } from "@astrojs/starlight/components";
+
+<Aside>
+  This mod hasn't been approved by Modrinth and CurseForge yet, so you can't use
+  it with them right now.
+</Aside>
+
+<div
+  className="project-badges"
+  style={{ display: "flex", flexWrap: "wrap", gap: "0.25rem" }}
+>
+  <a href="https://github.com/HMLabs-Gaming/no-void-damage">
+    <img
+      src="https://cdn.jsdelivr.net/npm/@intergrav/devins-badges@3/assets/cozy/available/github_vector.svg"
+      alt="Available on GitHub"
+    />
+  </a>
+</div>
+
+A server-side Fabric mod for Minecraft 26.3 that lets server operators prevent players from taking void damage.
+
+## Commands
+
+All commands require permission level 2 or higher, including the status query:
+
+- `/novoiddamage on`
+- `/novoiddamage off`
+- `/novoiddamage toggle`
+- `/novoiddamage status`
+
+The setting is shared by all players and is stored in `<world>/no_void_damage.json`. It defaults to disabled.

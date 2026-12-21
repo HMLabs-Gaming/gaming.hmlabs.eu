@@ -195,6 +195,10 @@ export default defineConfig({
               label: "Better Ping Display Reforged",
               slug: "projects/mods/better-ping-display-reforged",
             },
+            {
+              label: "No Voide Damage",
+              slug: "projects/mods/no-void-damage",
+            },
           ],
         },
         {
