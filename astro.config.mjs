@@ -196,8 +196,16 @@ export default defineConfig({
               slug: "projects/mods/better-ping-display-reforged",
             },
             {
-              label: "No Voide Damage",
+              label: "No Void Damage",
               slug: "projects/mods/no-void-damage",
+            },
+            {
+              label: "Villager Trade Analyzer",
+              slug: "projects/mods/villager-trade-analyzer",
+            },
+            {
+              label: "Ec & Wb Command",
+              slug: "projects/mods/ecandwbcommand",
             },
           ],
         },
