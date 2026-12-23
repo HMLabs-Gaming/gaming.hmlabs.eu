@@ -37,6 +37,10 @@ export default defineConfig({
           slug: "projects",
         },
         {
+          label: "Team",
+          slug: "team",
+        },
+        {
           label: "Modpacks",
           items: [
             // Each item here is one entry in the navigation menu.
