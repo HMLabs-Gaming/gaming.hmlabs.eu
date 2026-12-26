@@ -1,3 +1,13 @@
+---
+import StarlightFooter from "@astrojs/starlight/components/Footer.astro";
+import EditLink from "@astrojs/starlight/components/EditLink.astro";
+---
+
+{Astro.url.pathname.startsWith("/projects/infrastructure/") ? (
+  <StarlightFooter />
+) : (
+  <div class="edit-link"><EditLink /></div>
+)}
 <footer>
   <nav aria-label="Legal">
     <a href="https://henrymeyer.de/contact/">Contact</a>
@@ -13,6 +23,11 @@
 </footer>
 
 <style>
+  .edit-link {
+    margin-top: 3rem;
+    font-size: var(--sl-text-sm);
+  }
+
   footer {
     border-top: 1px solid var(--sl-color-gray-5);
     margin: 2rem auto 0;

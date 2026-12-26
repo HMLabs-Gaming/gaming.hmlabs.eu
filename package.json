@@ -3,9 +3,10 @@
   "type": "module",
   "version": "0.0.1",
   "scripts": {
-    "dev": "astro dev",
-    "start": "astro dev",
-    "build": "astro build",
+    "sync:docs": "node scripts/sync-docs.mjs",
+    "dev": "npm run sync:docs && astro dev --background",
+    "start": "npm run dev",
+    "build": "npm run sync:docs && astro build",
     "preview": "astro preview",
     "astro": "astro"
   },
@@ -14,6 +15,8 @@
     "@vercel/analytics": "^2.0.1",
     "@vercel/speed-insights": "^2.0.0",
     "astro": "^7.2.10",
+    "js-yaml": "^4.3.2",
+    "mdast-util-from-markdown": "^2.0.3",
     "sharp": "^0.35.3"
   }
 }

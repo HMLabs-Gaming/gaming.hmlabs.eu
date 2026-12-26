@@ -2,6 +2,9 @@
 dist/
 # generated types
 .astro/
+/src/content/docs/projects/infrastructure/release-workflows/
+/src/content/docs/projects/infrastructure/hangar-publish/
+/src/content/docs/projects/infrastructure/.sync-*/
 
 # dependencies
 node_modules/

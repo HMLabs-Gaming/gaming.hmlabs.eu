@@ -1,0 +1,112 @@
+---
+import TableOfContents from "@astrojs/starlight/components/TableOfContents.astro";
+import { Icon } from "@astrojs/starlight/components";
+import modrinth from "../assets/badges/modrinth-color.png";
+import curseforge from "../assets/badges/curseforge.svg";
+import hangar from "../assets/badges/hangar-color.png";
+
+const platforms = {
+  "modrinth.com": { name: "Modrinth", icon: modrinth.src },
+  "www.curseforge.com": { name: "CurseForge", icon: curseforge.src },
+  "hangar.papermc.io": { name: "Hangar", icon: hangar.src },
+};
+
+const guides = import.meta.glob<string>(
+  "../content/docs/projects/*/*/{index,installation}.mdx",
+  { eager: true, query: "?raw", import: "default" },
+);
+
+const projects: Record<string, string[]> = {
+  "hm-basic-play": ["HMLabs-Gaming/hm-basic-play"],
+  "js-combat-pro": ["HMLabs-Gaming/js-combat-pro"],
+  "hm-lifep": ["HMLabs-Gaming/hm-lifep"],
+  "hmt-pack": ["HMLabs-Gaming/hmt-pack"],
+  "js-green-ores": [
+    "HMLabs-Gaming/js-green-diamond-ore",
+    "HMLabs-Gaming/js-green-ancient-debris-ore",
+    "HMLabs-Gaming/js-green-redstone-ore",
+    "HMLabs-Gaming/js-green-iron-ore",
+  ],
+  "js-cyan-ores": ["HMLabs-Gaming/js-cyan-diamond-ore"],
+  "js-removed-crosshair": ["HMLabs-Gaming/js-removed-crosshair"],
+  "hm-scoreboard-toggle": ["henrymmey/hm-scoreboard-toggle"],
+  "attribute-pvp-helper-reforged": ["HMLabs-Gaming/attribute-pvp-helper"],
+  "better-ping-display-reforged": ["henrymmey/better-ping-display-reforged"],
+  "no-void-damage": ["HMLabs-Gaming/no-void-damage"],
+  "villager-trade-analyzer": ["HMLabs-Gaming/Villager-Trade-Analyzer"],
+  "ecandwbcommand": ["HMLabs-Gaming/EcAndWbCommand"],
+  hmtapi: ["TitanSMP/HMTAPI"],
+};
+
+const [, section, category, project] = Astro.url.pathname.split("/");
+const directory = `../content/docs/projects/${category}/${project}`;
+const links = new Map<string, { name: string; icon: string; variant?: string }>();
+for (const page of ["index", "installation"]) {
+  const content = guides[`${directory}/${page}.mdx`] ?? "";
+  const badges = content.matchAll(/^### (.+)$|<a href="(https:\/\/[^"]+)"|\[!\[Available on [^\]]+\]\([^)]+\)\]\((https:\/\/[^)]+)\)/gm);
+  let variant: string | undefined;
+  for (const [, heading, href, markdownHref] of badges) {
+    if (heading) {
+      variant = heading;
+      continue;
+    }
+    const url = href ?? markdownHref;
+    const host = new URL(url).hostname;
+    if (Object.hasOwn(platforms, host)) {
+      links.set(url, { ...platforms[host as keyof typeof platforms], variant });
+    }
+  }
+}
+const editUrl = Astro.locals.starlightRoute.editUrl;
+const source = editUrl?.pathname.split("/edit/")[0].slice(1);
+const repos = (section === "projects" && projects[project]) || [source ?? "HMLabs-Gaming/hmlabs.eu"];
+---
+
+<TableOfContents />
+<div class="repositories">
+  {repos.map((repo) => (
+    <a href={`https://github.com/${repo}`} aria-label={`View ${repo} on GitHub`}>
+      <Icon name="github" size="1.125rem" />
+      {repos.length === 1 ? "View on GitHub" : repo.split("/")[1]}
+    </a>
+  ))}
+  {section === "projects" && category === "infrastructure" && project === "hangar-publish" && (
+    <a href="https://github.com/marketplace/actions/hm-hangar-publish">
+      <Icon name="github" size="1.125rem" />
+      View on GitHub Marketplace
+    </a>
+  )}
+  {Array.from(links, ([url, platform]) => (
+    <a href={url}>
+      <img src={platform.icon} width="18" height="18" alt="" />
+      {platform.name}{project === "js-green-ores" && ` · ${platform.variant}`}
+    </a>
+  ))}
+</div>
+
+<style>
+  .repositories {
+    display: grid;
+    gap: 0.5rem;
+    margin-top: 1.25rem;
+  }
+
+  .repositories a {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.5rem 0.75rem;
+    border: 1px solid var(--sl-color-gray-5);
+    border-radius: 0.5rem;
+    color: var(--sl-color-white);
+    font-size: var(--sl-text-sm);
+    text-decoration: none;
+    overflow-wrap: anywhere;
+  }
+
+  .repositories a:hover,
+  .repositories a:focus-visible {
+    background: var(--sl-color-gray-6);
+    border-color: var(--sl-color-text-accent);
+  }
+</style>

@@ -15,11 +15,14 @@ export default defineConfig({
   integrations: [
     starlight({
       title: "HMLabs",
+      editLink: { baseUrl: "https://github.com/HMLabs-Gaming/hmlabs.eu/edit/main/" },
+      routeMiddleware: ["./src/infrastructure-navigation.ts"],
       favicon: "/favicon.ico",
       components: {
         Footer: "./src/components/Footer.astro",
         Head: "./src/components/Head.astro",
         PageTitle: "./src/components/PageTitle.astro",
+        TableOfContents: "./src/components/TableOfContents.astro",
       },
       social: [
         {
@@ -268,6 +271,21 @@ export default defineConfig({
                   slug: "projects/plugins/hmtapi/troubleshooting",
                 },
               ],
+            },
+          ],
+        },
+        {
+          label: "Infrastructure",
+          items: [
+            {
+              label: "Release Workflows",
+              collapsed: true,
+              items: [{ autogenerate: { directory: "projects/infrastructure/release-workflows" } }],
+            },
+            {
+              label: "Hangar Publish",
+              collapsed: true,
+              items: [{ autogenerate: { directory: "projects/infrastructure/hangar-publish" } }],
             },
           ],
         },
