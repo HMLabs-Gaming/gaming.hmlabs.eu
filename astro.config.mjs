@@ -4,10 +4,17 @@ import starlight from "@astrojs/starlight";
 
 // https://astro.build/config
 export default defineConfig({
-  site: "https://gaming.hmlabs.eu",
+  site: "https://hmlabs.eu",
+  redirects: {
+    "/links": "/",
+    "/contact": "https://henrymeyer.de/contact/",
+    "/imprint": "https://henrymeyer.de/legal/imprint/",
+    "/legal/imprint": "https://henrymeyer.de/legal/imprint/",
+    "/code-of-conduct": "https://henrymeyer.de/code-of-conduct/",
+  },
   integrations: [
     starlight({
-      title: "HMLabs Gaming",
+      title: "HMLabs",
       favicon: "/favicon.ico",
       components: {
         Footer: "./src/components/Footer.astro",
@@ -18,7 +25,7 @@ export default defineConfig({
         {
           icon: "discord",
           label: "Discord",
-          href: "https://discord.gg/EHU4YMaHGT",
+          href: "https://discord.gg/fuAx3waeHp",
         },
         {
           icon: "github",
@@ -28,7 +35,7 @@ export default defineConfig({
         {
           icon: "link",
           label: "Links",
-          href: "https://hmlabs.eu/links",
+          href: "/",
         },
       ],
       sidebar: [

@@ -1,6 +1,6 @@
-# Contributing to HenryMM Gaming
+# Contributing to HMLabs
 
-Thank you for helping improve HenryMM Gaming. This application is the Astro and Starlight documentation site for HenryMM's gaming projects, including modpacks and resource packs.
+Thank you for helping improve the HMLabs documentation for Minecraft mods, plugins, modpacks, and resource packs.
 
 Contributions are welcome in the form of documentation fixes, new project information, installation guidance, translations, accessibility improvements, and testing feedback.
 
@@ -20,40 +20,16 @@ Do not include private information, access tokens, or personal data in issues, p
 
 ## Project Setup
 
-The repository is a pnpm monorepo. The gaming site is the `gaming-site` workspace under `apps/gaming-site`.
-
 ### Requirements
 
 - Node.js LTS
-- pnpm 10.5.2, as specified by the repository's `packageManager` field
+- npm
 
-### Install dependencies
-
-From the repository root:
+From the repository root, install dependencies and start the development server.
 
 ```bash
-pnpm install
-```
-
-You can also install from the application directory when working only on this app:
-
-```bash
-cd apps/gaming-site
-pnpm install
-```
-
-### Start the development server
-
-From the repository root:
-
-```bash
-pnpm dev:gaming-site
-```
-
-Or from `apps/gaming-site`:
-
-```bash
-pnpm dev
+npm install
+npm run astro -- dev --background
 ```
 
 The site is normally available at <http://localhost:4321/>. Astro watches the project and refreshes the browser when files change.
@@ -61,7 +37,7 @@ The site is normally available at <http://localhost:4321/>. Astro watches the pr
 ## Project Structure
 
 ```text
-apps/gaming-site/
+./
 ├── public/                  # Files copied directly to the generated site
 │   └── scripts/             # Browser scripts used by the site
 ├── src/
@@ -160,22 +136,14 @@ The docs collection is configured in `src/content.config.ts` with Starlight's `d
 
 Run the production build before opening a pull request:
 
-From the repository root:
-
 ```bash
-pnpm build:gaming-site
-```
-
-Or from `apps/gaming-site`:
-
-```bash
-pnpm build
+npm run build
 ```
 
 Then preview the generated site when the change affects layout, navigation, links, or images:
 
 ```bash
-pnpm preview
+npm run preview
 ```
 
 During review, visit the changed pages at desktop and mobile widths and verify:
@@ -209,7 +177,7 @@ Document JS Combat Pro installation
 Before submitting a pull request:
 
 1. Review the diff for unrelated changes, broken links, and accidental formatting churn.
-2. Run `pnpm build:gaming-site` from the repository root.
+2. Run `npm run build` from the repository root.
 3. Check the rendered pages in the local development server or preview server.
 4. Include screenshots for visual or layout changes.
 5. Respond to review feedback with a new commit or an updated branch, as appropriate.
@@ -238,6 +206,6 @@ Confirm that the file exists in `public/` at the URL used by the site configurat
 
 Contributors are expected to communicate respectfully, assume good faith, and keep feedback focused on improving the project. Harassment, discrimination, and personal attacks are not acceptable.
 
-See [henrymeyer.de/code-of-conduct](https://henrymeyer.de/code-of-conduct) for the full Code of Conduct.
+See [henrymeyer.de/code-of-conduct/](https://henrymeyer.de/code-of-conduct/) for the full Code of Conduct.
 
-Thank you for taking the time to make the gaming documentation more useful for players.
+Thank you for taking the time to make the HMLabs documentation more useful for players.

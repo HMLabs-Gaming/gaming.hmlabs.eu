@@ -1,7 +1,7 @@
-# HMLabs Gaming Website
+# HMLabs Website
 
-The documentation site for HMLabs-Gaming, published at
-[gaming.hmlabs.eu](https://gaming.hmlabs.eu). It is built with [Astro](https://astro.build)
+HMLabs is an independent collection of open-source Minecraft mods, plugins, modpacks, resource packs, and software tools.
+The documentation is published at [hmlabs.eu](https://hmlabs.eu/). It is built with [Astro](https://astro.build)
 and [Starlight](https://starlight.astro.build).
 
 The site currently documents:
@@ -22,7 +22,7 @@ Install dependencies and start the development server from this directory:
 
 ```bash
 npm install
-npm run dev
+npm run astro -- dev --background
 ```
 
 The site is available at [http://localhost:4321](http://localhost:4321). Astro watches the
@@ -49,7 +49,7 @@ src/assets/              Project artwork and badges
 src/components/          Custom Astro and Starlight components
 src/content/docs/        Markdown and MDX documentation pages
 src/content.config.ts    Content collection configuration
-astro.config.mjs         Site metadata, integrations, and sidebar
+astro.config.mjs         Site metadata, redirects, integrations, and sidebar
 vercel.json              Legacy project redirects
 ```
 
@@ -80,9 +80,9 @@ site.
 
 ## Links
 
-- [Live site](https://gaming.hmlabs.eu)
+- [Live site](https://hmlabs.eu/)
 - [GitHub organization](https://github.com/HMLabs-Gaming)
-- [Discord community](https://discord.gg/EHU4YMaHGT)
+- [Discord community](https://discord.gg/fuAx3waeHp)
 - [Modrinth organization](https://modrinth.com/organization/9zYhowm8)
 - [CurseForge projects](https://www.curseforge.com/members/henrymmey/projects)
 
